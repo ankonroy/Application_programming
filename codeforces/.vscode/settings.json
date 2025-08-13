@@ -1,0 +1,11 @@
+{
+  "nuxt.isNuxtApp": false,
+  "files.associations": {
+    "valarray": "cpp",
+    "iostream": "cpp",
+    "type_traits": "cpp",
+    "cmath": "cpp"
+},
+  "editor.formatOnSave": false,
+  "editor.formatOnPaste": false
+}
