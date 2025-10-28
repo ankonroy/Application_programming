@@ -88,36 +88,56 @@ void solve() {
     // cout << sum << " " << num << endl;
 
     if (num > 0) {
-        if (num == n) {
-            if ((num % 2) == 1 && vec_x[30] == 0) {
-                sum += (num - 2) + 2 + 3;
-            } else if ((num % 2) == 1 && vec_x[30] == 1) {
-                sum += num;
-            } else if ((num % 2) == 0 && vec_x[30] == 0) {
-                sum += num;
-            } else if ((num % 2) == 0 && vec_x[30] == 1) {
-                sum += (num - 2) + 2 + 3;
-            }
+        // if (num == n) {
+        //     if ((num % 2) == 1 && vec_x[30] == 0) {
+        //         sum += (num - 2) + 2 + 3;
+        //     } else if ((num % 2) == 1 && vec_x[30] == 1) {
+        //         sum += num;
+        //     } else if ((num % 2) == 0 && vec_x[30] == 0) {
+        //         sum += num;
+        //     } else if ((num % 2) == 0 && vec_x[30] == 1) {
+        //         sum += (num - 2) + 2 + 3;
+        //     }
+        // } else {
+        //     if ((num % 2) == 1 && vec_x[30] == 0) {
+        //         sum += num + 1;
+        //     } else if ((num % 2) == 1 && vec_x[30] == 1) {
+        //         if (n - num > 1) {
+        //             sum += (num + 1);
+        //         } else {
+        //             sum--;
+        //             num++;
+        //             sum += (num - 2) + 2 + 3;
+        //         }
+        //     } else if ((num % 2) == 0 && vec_x[30] == 0) {
+        //         sum += num;
+        //     } else if ((num % 2) == 0 && vec_x[30] == 1) {
+        //         sum += num + 1;
+        //     }
+        // }
+
+        // if ((num % 2) == 1 && vec_x[30] == 0) {
+        //     sum += (num - 2) + 2 + 3;
+        // } else if ((num % 2) == 1 && vec_x[30] == 1) {
+        //     sum += num;
+        // } else if ((num % 2) == 0 && vec_x[30] == 0) {
+        //     sum += num;
+        // } else if ((num % 2) == 0 && vec_x[30] == 1) {
+        //     sum += (num - 2) + 2 + 3;
+        // }
+
+        if (num % 2 == 0) {
+            sum += num;
         } else {
-            if ((num % 2) == 1 && vec_x[30] == 0) {
-                sum += num + 1;
-            } else if ((num % 2) == 1 && vec_x[30] == 1) {
-                if (n - num > 1) {
-                    sum += (num + 1);
-                } else {
-                    sum--;
-                    num++;
-                    sum += (num - 2) + 2 + 3;
-                }
-            } else if ((num % 2) == 0 && vec_x[30] == 0) {
-                sum += num;
-            } else if ((num % 2) == 0 && vec_x[30] == 1) {
-                sum += num + 1;
-            }
+            if (x > 1) sum += num + 1;
+            else sum += num + 3;
         }
+
+        cout << sum << endl;
+    } else {
+        cout << x << endl;
     }
     
-    cout << sum << endl;
 }
 
 int main() {
