@@ -88,16 +88,12 @@ pll givePos(ll val, ll row, ll x, ll y) {
         }
     } else {
         if (res == 1) {
-            // return givePos(rem, row / 2, x, y + row - 1);
             return {x, y + row - 1};
         } else if (res == 2) {
-            // return givePos(rem, row / 2, x + row, y + 2 * row - 1);
             return {x + row, y + 2 * row - 1};
         } else if (res == 3) {
-            // return givePos(rem, row / 2, x + row, y);
-            return {x + row, y};
+            return {x + row, y + row - 1};
         } else if (res == 4) {
-            // return givePos(rem, row / 2, x + 2 * row - 1, y);        
             return {x, y + 2 * row - 1};       
         }
     }
@@ -108,8 +104,6 @@ void solve() {
     cin >> n >> q;
 
     ll row = pow(2, n);
-    ll col = pow(2, n);
-    // ll mxval = row * col;
 
     for (ll i = 0; i < q; i++) {
         string str;

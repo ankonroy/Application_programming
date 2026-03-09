@@ -59,40 +59,50 @@ void solve() {
     ll n;
     cin >> n;
     
-    vll a(n), b(n);
+    vll a(n + 1), b(n + 1);
     
-    for (ll i = 0; i < n; i++) cin >> a[i];
-    for (ll i = 0; i < n; i++) cin >> b[i];
+    for (ll i = 1; i <= n; i++) cin >> a[i];
+    for (ll i = 1; i <= n; i++) cin >> b[i];
+
+    bool flag = true;
+
+    vpll ans;
 
     while (true) {
-        for (ll i = 0; i < n - 1; i++) {
-            bool flag = false;
-            if ((a[i] % 2 == 0) && (b[i] % 2 == 1)) {
-                swap(a[i], b[i]);
-                cout << 1 << " " << i + 1 << endl;
-                flag = true;
-            }
-
-            if (!flag) {
-                break;
-            }
-        }
-    }
-
-    while (true) {
-        for (ll i = 0; i < n - 1; i++) {
-            bool flag = false;
-            if ((a[i] % 2 == 0) && (b[i] % 2 == 1)) {
+        flag = true;
+        for (ll i = 1; i < n; i++) {
+            if (a[i] > a[i + 1]) {
                 swap(a[i], a[i + 1]);
-                cout << 1 << " " << i + 1 << endl;
-                flag = true;
-            }
-
-            if (!flag) {
-                break;
+                ans.pb({1, i});
+                flag = false;
             }
         }
+        if (flag) break;
     }
+    
+    while (true) {
+        flag = true;
+        for (ll i = 1; i < n; i++) {
+            if (b[i] > b[i + 1]) {
+                swap(b[i], b[i + 1]);
+                ans.pb({2, i});
+                flag = false;
+            }
+        }
+        if (flag) break;
+    }
+
+    for (ll i = 1; i <= n; i++) {
+        if (a[i] > b[i]) {
+            swap(a[i], b[i]);
+            ans.pb({3, i});
+            flag = false;
+        }
+    }
+
+    cout << ans.size() << endl;
+    for (auto it : ans) cout << it.ff << " " << it.ss << endl;
+    // cout << endl;
 }
 
 int main() {

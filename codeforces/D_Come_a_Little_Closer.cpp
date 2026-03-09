@@ -59,54 +59,45 @@ void solve() {
     
     // vll x(n), y(n);
     vpll vec(n);
+
+    multiset<ll> x, y;
     
     // for (ll i = 0; i < n; i++) cin >> x[i] >> y[i];
-    for (ll i = 0; i < n; i++) cin >> vec[i].ff >> vec[i].ss;
+    for (ll i = 0; i < n; i++) {
+        cin >> vec[i].ff >> vec[i].ss;
+        x.insert(vec[i].ff);
+        y.insert(vec[i].ss);
+    }
 
     if (n == 1) {
         cout << 1 << endl;
         return;
     }
 
-    vpll corners;
+    ll ans = LLONG_MAX;
 
-    sort(all(vec));
+    for (ll i = 0; i < n; i++) {
+        ll valx = vec[i].ff;
+        ll valy = vec[i].ss;
+        
+        auto itx = x.find(valx);
+        x.erase(itx);
+        auto ity = y.find(valy);
+        y.erase(ity);
 
-    corners.pb(vec[0]);
-    corners.pb(vec[n - 1]);
+        ll area = ((*x.rbegin() - *x.begin()) + 1) * ((*y.rbegin() - *y.begin()) + 1);
 
-    sort(all(vec), cmp);
+        if (area < n) area += min(((*x.rbegin() - *x.begin()) + 1), ((*y.rbegin() - *y.begin()) + 1));
 
-    corners.pb(vec[0]);
-    corners.pb(vec[n - 1]);
-    // for (auto it : vec) cout << it.ff << " " << it.ss << endl;
+        ans = min(ans, area);
 
-    // ll mxX = LLONG_MIN, mnX = LLONG_MIN;
-    // ll mxY = LLONG_MIN, mnY = LLONG_MIN;
-
-    ull ans = LLONG_MAX;
-
-    for (auto it : corners) {
-        ll mxX = LLONG_MIN, mnX = LLONG_MAX;
-        ll mxY = LLONG_MIN, mnY = LLONG_MAX;
-        for (auto pr : vec) {
-            if (!(it.ff == pr.ff && it.ss == pr.ss)) {
-                mxX = max(mxX, pr.ff);
-                mnX = min(mnX, pr.ff);
-
-                mxY = max(mxY, pr.ss);
-                mnY = min(mnY, pr.ss);
-            }
-        }
-
-        // cout << mxX << " " << mnX << " " << mxY << " " << mnY << endl;
-        // ans = min((mxX - mnX + 1) * (mxY - mnY + 1), ans);
-
-        if ((mxX - mnX + 1) * (mxY - mnY + 1) < ans) ans = (mxX - mnX + 1) * (mxY - mnY + 1);
+        x.insert(valx);
+        y.insert(valy);
     }
 
-    // cout << max(ans, n) << endl;
     if (ans < n) ans = n;
+
+
     cout << ans << endl;
 }
 

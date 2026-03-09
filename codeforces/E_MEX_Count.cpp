@@ -79,27 +79,30 @@ void solve() {
         return;
     }
 
-    ll pre = 0, post = 0, mx = -1;
+    vll ans(n + 1);
 
-    for (ll i = 0; i <= n; i++) {
-        if (i < mex) {
-            pre += mp[i];
-            mx = max(mx, mp[i]);
-        }
-        else post += mp[i];
+    ll j = n;
+
+    for (ll i = 1; i <= mex; i++, j--) {
+        ans[j] = i;
     }
 
-    cout << pre << " " << post << " " << mex << endl;
+    vll freq_cnt(n + 1);
 
-    vll ans(n + 1, 0);
-
-    ll ex = pre - mex + post > 1;
-
-    for (ll i = n, v = 1; v <= mex; i--, v++) {
-        ans[i] = v;
+    for (ll i = 0; i <= mex; i++) {
+        freq_cnt[mp[i]]++;
     }
+
+    // for (auto it : freq_cnt) cout << it << " ";
+    // cout << endl;
+
+    ans[0] = 1;
+
+    for (ll i = 1; i <= n - mex; i++) {
+        ans[i] = ans[i - 1] + freq_cnt[i];
+    }
+
     
-
     for (auto it : ans) cout << it << " ";
     cout << endl;
 }

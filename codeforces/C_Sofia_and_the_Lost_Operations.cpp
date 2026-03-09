@@ -43,45 +43,47 @@ typedef vector<pll>             vpll;
 void solve() {
     ll n;
     cin >> n;
-
+ 
     vector<ll> a(n), b(n);
-
+ 
     for (ll i = 0; i < n; i++) cin >> a[i];
     for (ll i = 0; i < n; i++) cin >> b[i];
-
+ 
     ll m;
     cin >> m;
-
+ 
     vector<ll> d(m);
-    unordered_map<ll, ll> op_taken_mp, op_need_mp;
+    map<ll, ll> op_taken_mp, op_need_mp;
     for (ll i = 0; i < m; i++) {
         cin >> d[i];
         op_taken_mp[d[i]]++;
     }
-
-    vector<ll> op_need;
-
+ 
+    set<ll> op_need;
+    // vector<ll> op_need;
+ 
     for (ll i = 0; i < n; i++) {
         if (a[i] != b[i]) {
-            op_need.pb(b[i]);
+            // op_need.pb(b[i]);
+            op_need.insert(b[i]);
             op_need_mp[b[i]]++;
         }
     }
-
+ 
     for (auto it : op_need) {
         if (op_need_mp[it] > op_taken_mp[it]) {
             cout << "NO" << endl;
             return;
         }
     }
-
+ 
     for (auto it : b) {
-        if (it == d[d.size() - 1]) {
+        if (it == d[m - 1]) {
             cout << "YES" << endl;
             return;
         }
     }
-
+ 
     cout << "NO" << endl;
 }
 

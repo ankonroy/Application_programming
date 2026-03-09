@@ -61,25 +61,51 @@ void solve() {
     for (ll i = 0; i < n; i++) cin >> s[i];
 
     for (ll i = 1; i < n; i++) {
-        if (p[i - 1] < p[i]) {
+        if (p[i - 1] % p[i] != 0) {
             cout << "NO" << endl;
             return;
         }
 
-        if (s[i - 1] > s[i]) {
+        if (s[i] % s[i - 1] != 0) {
             cout << "NO" << endl;
             return;
         }
     }
+
+    vll a(n);
 
     for (ll i = 0; i < n; i++) {
-        if (binary_search(all(s), p[i])) {
-            cout << "YES" << endl;
+        a[i] = (p[i] * s[i]) / __gcd(p[i], s[i]);
+    }
+
+    ll gcd = a[0];
+
+    for (ll i = 0; i < n; i++) {
+        gcd = __gcd(a[i], gcd);
+
+        if (gcd != p[i]) {
+            cout << "NO" << endl;
             return;
         }
     }
 
-    cout << "NO" << endl;
+    gcd = a[n - 1];
+
+    for (ll i = n - 1; i >= 0; i--) {
+        gcd = __gcd(a[i], gcd);
+
+        if (gcd != s[i]) {
+            cout << "NO" << endl;
+            return;
+        }
+    }
+
+    // for (ll i = 0; i < n; i++) {
+    //     a[i] = (p[i] * s[i]) / __gcd(p[i], s[i]);
+    // }
+    
+
+    cout << "YES" << endl;
 }
 
 int main() {

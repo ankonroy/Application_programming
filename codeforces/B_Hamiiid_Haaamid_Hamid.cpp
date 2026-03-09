@@ -74,34 +74,25 @@ void solve() {
         return;
     }
 
-    ll idx1 = -1, idx2 = -1, val = 0;
+    ll l = 0, r = n + 1, val = 0;
 
     for (ll i = x - 1; i >= 1; i--) {
         if (s[i] == '#') {
-            idx1 = i;
+            l = i;
             break;
         }
     }
 
     for (ll i = x + 1; i <= n; i++) {
         if (s[i] == '#') {
-            idx2 = i;
+            r = i;
             break;
         }
     }
 
-    // cout << idx1 << " " << idx2 << endl;
+    ll ans = max(min(x, n - r + 2), min(l + 1, n - x + 1));
 
-    if (idx2 == -1) {
-        cout << min(x, n - idx2 + 1) << endl;
-    } else if (idx1 == -1) {
-        cout << min(n - x + 1, idx1 + 1) << endl;        
-    } else {
-        ll mx = max(idx1 + 1, n - idx2 + 2);
-        ll mn = min(x, n - x + 1);
-
-        cout << min(mx, mn) << endl;
-    }    
+    cout << ans << endl;
 }
 
 int main() {
